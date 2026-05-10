@@ -1,0 +1,79 @@
+---
+interface Props {
+  show: string;
+  hide: string;
+  emoji?: string;
+  partOfSpeech?: string;
+  exampleEs?: string;
+  exampleEn?: string;
+}
+
+const { show, hide, partOfSpeech, exampleEs, exampleEn, emoji } = Astro.props;
+---
+
+<details>
+  <summary>
+    <span class='side'></span>
+    <span class='text'><b>{show}</b></span>
+    <span class='icon'>👇</span>
+  </summary>
+  <p class='emoji'>{emoji}</p>
+  <p><b>{hide}</b></p>
+  <p><i>{partOfSpeech}</i></p>
+  <p>{exampleEs}</p>
+  <p>{exampleEn}</p>
+</details>
+
+<style>
+  details {
+    user-select: none;
+  }
+
+  details > summary span.icon {
+    width: 24px;
+    height: 24px;
+    transition: all 0.3s;
+    margin-left: auto;
+  }
+
+  details[open] summary span.icon {
+    transform: rotate(180deg);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 24px 1fr 24px;
+    align-items: center;
+    cursor: pointer;
+    padding: 16px 0px;
+  }
+
+  .text {
+    text-align: center;
+  }
+
+  .icon,
+  .side {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .emoji {
+    margin-top: 0;
+  }
+
+  details > summary span.icon {
+    transition: transform 0.3s;
+  }
+
+  details[open] summary span.icon {
+    transform: rotate(180deg);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

@@ -1,23 +1,44 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { t, localePath, locales } from 'virtual:i18n';
+const locale = Astro.locals.locale;
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width' />
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+    <link rel='icon' href='/favicon.ico' />
+    <meta name='generator' content={Astro.generator} />
+    <title>Astro Basics</title>
+  </head>
+  <body>
+    <nav>
+      <a href={localePath(locale, '/')}>
+        {t(locale, 'home.title')}
+      </a> &nbsp;|&nbsp;
+      <a href={localePath(locale, '/about/')}>
+        {t(locale, 'nav.about')}
+      </a> &nbsp;|&nbsp;
+      <a href={localePath(locale, '/references/')}>
+        {t(locale, 'nav.references')}
+      </a> &nbsp;|&nbsp;
+      <a href={localePath(locale, '/cards/')}>
+        {t(locale, 'nav.cards')}
+      </a>
+      <hr />
+      <LanguageSwitcher />
+      <hr />
+    </nav>
+    <slot />
+  </body>
+
+  <style>
+    body {
+      text-align: center;
+      padding: 0% 20%;
+    }
+  </style>
+</html>

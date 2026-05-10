@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import { localized } from 'virtual:i18n';
+import Layout from '../../layouts/Layout.astro';
+
+const { canonicalSlug } = Astro.props;
+
+const locale = Astro.locals.locale;
+const entry = await getEntry('references', canonicalSlug);
+
+if (!entry) throw new Error('Entry not found');
+
+const title = localized(entry.data.name, locale);
+---
+
+<Layout>
+  <article>
+    <h1>{title}</h1>
+    <div set:html={entry.data.bodyHtml?.[locale]} />
+  </article>
+</Layout>

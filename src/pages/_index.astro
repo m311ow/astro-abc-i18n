@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+import { localePath, localized } from 'virtual:i18n';
+
+const locale = Astro.locals.locale;
+
+const entries = await getCollection('cards');
+
+export const slugs = { en: 'cards', es: 'cartas' };
+---
+
+<Layout>
+  {
+    entries.map((entry) => {
+      const show = locale === 'es' ? entry.data.spanish : entry.data.english;
+      const hide = locale === 'es' ? entry.data.english : entry.data.spanish;
+
+      return (
+        <>
+          <article>
+            <Card show={show} hide={hide} partOfSpeech={entry.data.partOfSpeech} exampleEs={entry.data.exampleEs} exampleEn={entry.data.exampleEn} emoji={entry.data.emoji} />
+          </article>
+          <div style='height:1px;background:#ccc;' />
+        </>
+      );
+    })
+  }
+</Layout>

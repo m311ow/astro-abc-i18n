@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "Bienvenido"
+  },
+  "nav": {
+    "about": "Acerca de",
+    "references": "Referencias",
+    "contact": "Contacto",
+    "cards": "Cartas"
+  }
+}

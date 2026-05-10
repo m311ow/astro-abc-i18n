@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('cards');
+  return posts.map((card) => ({
+    params: { id: String(card.data.id) },
+    props: { card }
+  }));
+}
+
+const { card } = Astro.props;
+---
+
+<!-- this file is not actually used, but it serves as a template for individual card pages. The dynamic route [slug] will match any path under /cards/ and render this component, passing the slug as a prop. You can use the slug to fetch the corresponding card data and display it using the Card component. -->
+<Layout>
+  <article>
+    {card && <Card show={card.data.english} hide={card.data.spanish} partOfSpeech={card.data.partOfSpeech} emoji={card.data.emoji} />}
+  </article>
+</Layout>

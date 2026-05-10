@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import { localePath, localized } from 'virtual:i18n';
+import Layout from '../../layouts/Layout.astro';
+
+const locale = Astro.locals.locale;
+const entries = await getCollection('references');
+
+export const slugs = { en: 'references', es: 'referencias' };
+---
+
+<Layout>
+  {
+    entries.map((entry) => (
+      <article>
+        <h2>
+          <a href={localePath(locale, `/references/${localized(entry.data.slugs, locale)}`)}>{localized(entry.data.name, locale)}</a>
+        </h2>
+        <p>{localized(entry.data.description, locale)}</p>
+        <div set:html={entry.data.bodyHtml?.[locale]} />
+        <hr />
+      </article>
+    ))
+  }
+</Layout>

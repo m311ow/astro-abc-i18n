@@ -1,0 +1,11 @@
+---
+import { locales, localeLabels, switchLocalePath } from 'virtual:i18n';
+
+const currentPath = Astro.url.pathname;
+const currentLocale = Astro.locals.locale;
+console.log('Current path:', currentPath);
+---
+
+<nav aria-label='Language'>
+  {locales.map((locale) => <div>{locale === currentLocale ? <strong>{localeLabels[locale]}</strong> : <a href={switchLocalePath(currentPath, locale)}>{localeLabels[locale]}</a>}</div>)}
+</nav>

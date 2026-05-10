@@ -12,6 +12,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.1.8"
+    "@otrodigital/astro-i18n-next": "^0.4.1",
+    "astro": "5.7.0",
+    "i18next": "^26.0.6",
+    "js-yaml": "^4.1.1",
+    "marked": "^18.0.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.84.1"
   }
 }
